@@ -1,0 +1,164 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 100
+
+typedef struct {
+    char name[50];
+    float rating;
+    int year;
+    char genre[30];
+    char industry[30];
+} Movie;
+
+void addMovie(Movie movies[], int *n, char name[], float rating, int year, char genre[], char industry[]) {
+    strcpy(movies[*n].name, name);
+    movies[*n].rating = rating;
+    movies[*n].year = year;
+    strcpy(movies[*n].genre, genre);
+    strcpy(movies[*n].industry, industry);
+    (*n)++;
+}
+
+// Sort by Rating descending
+void sortByRating(Movie movies[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (movies[j].rating < movies[j + 1].rating) {
+                Movie temp = movies[j];
+                movies[j] = movies[j + 1];
+                movies[j + 1] = temp;
+            }
+        }
+    }
+}
+
+// Sort by Year descending
+void sortByYear(Movie movies[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (movies[j].year < movies[j + 1].year) {
+                Movie temp = movies[j];
+                movies[j] = movies[j + 1];
+                movies[j + 1] = temp;
+            }
+        }
+    }
+}
+
+// Sort by Genre alphabetically
+void sortByGenre(Movie movies[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (strcmp(movies[j].genre, movies[j + 1].genre) > 0) {
+                Movie temp = movies[j];
+                movies[j] = movies[j + 1];
+                movies[j + 1] = temp;
+            }
+        }
+    }
+}
+
+// Sort by Industry alphabetically
+void sortByIndustry(Movie movies[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (strcmp(movies[j].industry, movies[j + 1].industry) > 0) {
+                Movie temp = movies[j];
+                movies[j] = movies[j + 1];
+                movies[j + 1] = temp;
+            }
+        }
+    }
+}
+
+// Display only name & rating
+void displayByRating(Movie movies[], int n) {
+    sortByRating(movies, n);
+    printf("\nMovies sorted by Rating:\n");
+    for (int i = 0; i < n; i++)
+        printf("%s | %.1f\n", movies[i].name, movies[i].rating);
+}
+
+// Display name & year
+void displayByYear(Movie movies[], int n) {
+    sortByYear(movies, n);
+    printf("\nMovies sorted by Year:\n");
+    for (int i = 0; i < n; i++)
+        printf("%s | %d\n", movies[i].name, movies[i].year);
+}
+
+// Display name & genre
+void displayByGenre(Movie movies[], int n) {
+    sortByGenre(movies, n);
+    printf("\nMovies sorted by Genre:\n");
+    for (int i = 0; i < n; i++)
+        printf("%s | %s\n", movies[i].name, movies[i].genre);
+}
+
+// Display name & industry
+void displayByIndustry(Movie movies[], int n) {
+    sortByIndustry(movies, n);
+    printf("\nMovies sorted by Industry:\n");
+    for (int i = 0; i < n; i++)
+        printf("%s | %s\n", movies[i].name, movies[i].industry);
+}
+
+// Display all details
+void displayAll(Movie movies[], int n) {
+    printf("\nAll Movies:\n");
+    for (int i = 0; i < n; i++)
+        printf("%d. %s | %.1f | %d | %s | %s\n",
+               i + 1, movies[i].name, movies[i].rating,
+               movies[i].year, movies[i].genre, movies[i].industry);
+}
+
+int main() {
+    Movie movies[MAX];
+    int n = 0, choice;
+
+    // Adding sample movies
+    addMovie(movies, &n, "Inception", 8.8, 2010, "Sci-Fi", "Hollywood");
+    addMovie(movies, &n, "3 Idiots", 8.4, 2009, "Comedy/Drama", "Bollywood");
+    addMovie(movies, &n, "Interstellar", 8.6, 2014, "Sci-Fi", "Hollywood");
+    addMovie(movies, &n, "Dangal", 8.3, 2016, "Sports/Drama", "Bollywood");
+    addMovie(movies, &n, "The Dark Knight", 9.0, 2008, "Action", "Hollywood");
+    addMovie(movies, &n, "Joker", 8.5, 2019, "Drama/Thriller", "Hollywood");
+    addMovie(movies, &n, "KGF", 8.2, 2018, "Action/Drama", "Bollywood");
+    addMovie(movies, &n, "Parasite", 8.6, 2019, "Thriller/Drama", "Korean");
+    addMovie(movies, &n, "RRR", 8.0, 2022, "Action/Drama", "Tollywood");
+    addMovie(movies, &n, "Avatar", 7.9, 2009, "Sci-Fi", "Hollywood");
+
+    while (1) {
+        printf("\nMenu:\n");
+        printf("1. Display All Movies\n");
+        printf("2. Sort and Display by Rating\n");
+        printf("3. Sort and Display by Year\n");
+        printf("4. Sort and Display by Genre\n");
+        printf("5. Sort and Display by Industry\n");
+        printf("6. Exit\nEnter choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                displayAll(movies, n);
+                break;
+            case 2:
+                displayByRating(movies, n);
+                break;
+            case 3:
+                displayByYear(movies, n);
+                break;
+            case 4:
+                displayByGenre(movies, n);
+                break;
+            case 5:
+                displayByIndustry(movies, n);
+                break;
+            case 6:
+                return 0;
+            default:
+                printf("Invalid choice.\n");
+        }
+    }
+}
